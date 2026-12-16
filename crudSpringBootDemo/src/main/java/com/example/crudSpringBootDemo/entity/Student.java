@@ -66,7 +66,7 @@ public class Student {
         this.subject = subject;
     }
 
-    public Boolean getDeleted() {
+    public Boolean getDeleted(boolean b) {
         return deleted;
     }
 

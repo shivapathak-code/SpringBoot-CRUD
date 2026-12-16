@@ -1,5 +1,6 @@
 package com.example.crudSpringBootDemo.repository;
 
+import com.example.crudSpringBootDemo.dto.StudentReqDTO;
 import com.example.crudSpringBootDemo.entity.Student;
 
 import org.springframework.data.domain.Example;
@@ -14,4 +15,6 @@ public interface StudentRepository extends JpaRepository<Student , Long> {
 
     Optional<Student> findByIdAndDeletedIsFalse(Long aLong);
     List<Student>  findByDeletedIsFalse();
+
+
 }

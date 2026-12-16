@@ -1,7 +1,10 @@
 package com.example.crudSpringBootDemo.controller;
 
+import com.example.crudSpringBootDemo.dto.StudentReqDTO;
+import com.example.crudSpringBootDemo.dto.StudentResDTO;
 import com.example.crudSpringBootDemo.entity.Student;
 import com.example.crudSpringBootDemo.services.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,10 +22,10 @@ public class StudentController  {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student)
+    public ResponseEntity<StudentResDTO> createStudent(@Valid @RequestBody StudentReqDTO studentReqDTO)
     {
         System.out.println("Inside into controller ");
-        Student createdStudent = studentService.createStudent(student);
+        StudentResDTO createdStudent = studentService.createStudent(studentReqDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
     }
     @GetMapping("/get")
@@ -81,4 +84,6 @@ public class StudentController  {
         }
         return ResponseEntity.ok("Records deleted");
     }
+
+
 }

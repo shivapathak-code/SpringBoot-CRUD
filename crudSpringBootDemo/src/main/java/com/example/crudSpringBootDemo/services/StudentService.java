@@ -1,5 +1,7 @@
 package com.example.crudSpringBootDemo.services;
 
+import com.example.crudSpringBootDemo.dto.StudentReqDTO;
+import com.example.crudSpringBootDemo.dto.StudentResDTO;
 import com.example.crudSpringBootDemo.entity.Student;
 import com.example.crudSpringBootDemo.repository.StudentRepository;
 import org.springframework.stereotype.Component;
@@ -17,11 +19,11 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public Student createStudent(Student studentReq)
+    public StudentResDTO createStudent(StudentReqDTO studentReqDTO)
     {
-        studentReq.setDeleted(false);
-        Student studentResp = studentRepository.save(studentReq);
-        return studentResp;
+        Student student = mapToEntity(studentReqDTO);
+        Student studentRes = studentRepository.save(student);
+        return mapToDto(studentRes);
     }
 
     public Student getStudent(Long id)
@@ -81,5 +83,30 @@ public class StudentService {
         studentToSave.setDeleted(true);
         studentRepository.save(studentToSave);
         return true;
+    }
+    private Student mapToEntity(StudentReqDTO studentReqDTO)
+    {
+        Student student = new Student();
+        student.setName(StudentReqDTO.getName());
+        student.setEmail(StudentReqDTO.getEmail());
+        student.setAge(StudentReqDTO.getAge());
+        student.setRollNo(StudentReqDTO.getRoll());
+        student.setSubject(StudentReqDTO.getSubject);
+        student.getDeleted(false);
+        return student;
+
+
+    }
+    private StudentResDTO mapToDto(Student student)
+    {
+        StudentResDTO studentResDTO = new StudentResDTO();
+        studentResDTO.setId(student.getId());
+        studentResDTO.setAge(student.getAge());
+        studentResDTO.setEmail(student.getEmail());
+        studentResDTO.setName(student.getName());
+        studentResDTO.setRollNo(student.getRollNo());
+        studentResDTO.setSubject(student.getSubject());
+        studentResDTO.setMessage("student saved successfully");
+        return studentResDTO;
     }
 }
