@@ -1,5 +1,6 @@
 package com.example.crudSpringBootDemo.dto;
 
+// learn in this project LOMBOK dependency in java;
 public class StudentResDTO {
 
     private Long id;
